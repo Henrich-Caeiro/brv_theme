@@ -136,9 +136,53 @@
     cartModal.setAttribute('aria-labelledby', 'brv-cart-title');
   }
 
-  window.addEventListener('scroll', function () {
+  function syncHeaderScroll() {
     if (header) header.classList.toggle('header-scrolled', window.scrollY > 50);
-  }, { passive: true });
+  }
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+  function initTestimonialsCarousel() {
+    var track = document.querySelector('.brv-testimonials__grid');
+    if (!track || track.children.length < 2) return;
+    track.classList.add('is-carousel');
+    track.setAttribute('aria-roledescription', 'carrossel');
+    track.setAttribute('aria-label', 'Depoimentos');
+    track.setAttribute('tabindex', '0');
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    var paused = false;
+    var rafId = null;
+
+    function step() {
+      if (!paused && track.scrollWidth > track.clientWidth) {
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+          track.scrollLeft = 0;
+        } else {
+          track.scrollLeft += 0.5;
+        }
+      }
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    track.addEventListener('mouseenter', function () { paused = true; });
+    track.addEventListener('mouseleave', function () { paused = false; });
+    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function () { paused = false; }, { passive: true });
+    track.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      var delta = Math.max(280, Math.round(track.clientWidth * 0.45));
+      track.scrollBy({ left: event.key === 'ArrowRight' ? delta : -delta, behavior: 'smooth' });
+    });
+
+    rafId = window.requestAnimationFrame(step);
+    window.addEventListener('beforeunload', function () {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    });
+  }
 
   function bindProductControls() {
     document.querySelectorAll('.brv-product-card').forEach(function (card) {
@@ -303,6 +347,7 @@
   }
 
   bindProductControls();
+  initTestimonialsCarousel();
   renderCart();
   renderOrder();
 }());

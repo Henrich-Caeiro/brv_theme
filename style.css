@@ -2828,3 +2828,1134 @@ img:focus-visible {
         transform: none;
     }
 }
+
+
+/* ==========================================================================
+   Vilela Concept — Figma Make Design System Layer
+   Source: barbearia-roger-vilela (Figma Make)
+   Fonts: Bodoni Moda (display serif) + Manrope (body sans)
+   ========================================================================== */
+
+:root {
+    --vc-background: #f6eee3;
+    --vc-foreground: #211516;
+    --vc-card: #fffaf3;
+    --vc-card-foreground: #211516;
+    --vc-primary: #731712;
+    --vc-primary-hover: #8d201b;
+    --vc-primary-dark: #4e1115;
+    --vc-deep: #321316;
+    --vc-primary-foreground: #fff8ee;
+    --vc-secondary: #eadbc8;
+    --vc-muted: #eee3d5;
+    --vc-muted-text: #65504b;
+    --vc-accent: #ead4b7;
+    --vc-parchment: #d2b18c;
+    --vc-parchment-fade: #d4b28d;
+    --vc-border: rgba(83, 42, 42, 0.16);
+    --vc-font-serif: 'Bodoni Moda', Georgia, serif;
+    --vc-font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+    /* Map legacy custom properties */
+    --villela-primary: #731712;
+    --villela-primary-dark: #4e1115;
+    --villela-accent: #ead4b7;
+    --villela-dark: #211516;
+    --villela-light: #f6eee3;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--vc-background);
+}
+
+body {
+    background-color: var(--vc-background);
+    color: var(--vc-foreground);
+    font-family: var(--vc-font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wp-site-blocks {
+    background-color: var(--vc-background);
+    overflow-x: clip;
+}
+
+.wp-site-blocks > * + * {
+    margin-block-start: 0;
+}
+
+/* ---------- Header (transparent → frosted parchment glass) ---------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: transparent !important;
+    border-bottom: 1px solid transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding-top: env(safe-area-inset-top);
+    transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.site-header.header-scrolled {
+    background: rgba(216, 185, 147, 0.38) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 12px 40px rgba(79, 40, 22, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+.site-header__inner {
+    height: 4rem;
+    padding-inline: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+    .site-header__inner {
+        height: 5rem;
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-header__inner {
+        padding-inline: 2rem;
+    }
+}
+
+.site-brand__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.site-brand__name,
+.site-brand__name a {
+    font-family: var(--vc-font-serif) !important;
+    font-size: 1.125rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+    color: var(--vc-primary) !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .site-brand__name,
+    .site-brand__name a {
+        font-size: 1.25rem !important;
+    }
+}
+
+.site-brand__tagline {
+    display: none;
+    margin: 0 !important;
+    font-family: var(--vc-font-sans);
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(115, 23, 18, 0.65);
+    line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+    .site-brand__tagline {
+        display: block;
+    }
+}
+
+.site-nav {
+    gap: 1rem;
+}
+
+@media (min-width: 1280px) {
+    .site-nav {
+        gap: 1.5rem;
+    }
+}
+
+.site-nav a,
+.site-nav .wp-block-navigation-item__content {
+    position: relative;
+    padding-block: 0.5rem;
+    font-family: var(--vc-font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(115, 23, 18, 0.85) !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.site-nav a::after,
+.site-nav .wp-block-navigation-item__content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--vc-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-out;
+}
+
+.site-nav a:hover,
+.site-nav .wp-block-navigation-item__content:hover {
+    color: var(--vc-primary) !important;
+}
+
+.site-nav a:hover::after,
+.site-nav .wp-block-navigation-item__content:hover::after {
+    transform: scaleX(1);
+}
+
+.site-nav .wp-block-navigation__responsive-container-open {
+    color: var(--vc-primary) !important;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.site-nav .wp-block-navigation__responsive-container-open:hover {
+    background: rgba(115, 23, 18, 0.1);
+}
+
+.site-nav .wp-block-navigation__responsive-container.is-menu-open {
+    background: rgba(223, 195, 159, 0.96) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--vc-primary) !important;
+}
+
+.site-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close,
+.site-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+    color: var(--vc-primary) !important;
+}
+
+.site-actions .site-book-button .wp-block-button__link,
+.site-actions a.site-book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0 1.15rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(115, 23, 18, 0.15) !important;
+    background: var(--vc-primary) !important;
+    color: #fff7ed !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 8px 24px rgba(84, 19, 15, 0.16) !important;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+}
+
+.site-actions .site-book-button .wp-block-button__link:hover,
+.site-actions a.site-book-button:hover {
+    background: var(--vc-primary-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(84, 19, 15, 0.24) !important;
+}
+
+@media (max-width: 420px) {
+    .site-actions a.site-book-button span {
+        display: none;
+    }
+    .site-actions a.site-book-button {
+        padding: 0 0.75rem !important;
+    }
+}
+
+/* ---------- Hero (Vilela Concept Parchment) ---------- */
+.brv-hero.brv-hero--concept {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--vc-parchment) !important;
+    color: var(--vc-primary) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.brv-hero--concept .brv-hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.brv-hero--concept .brv-hero__texture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.brv-hero--concept .brv-hero__tint {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(246, 238, 227, 0.18) 0%, rgba(210, 177, 140, 0.28) 100%);
+}
+
+.brv-hero--concept .brv-hero__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    background: linear-gradient(to top, rgba(212, 178, 141, 0.96), rgba(212, 178, 141, 0.35), transparent);
+}
+
+@media (min-width: 640px) {
+    .brv-hero--concept .brv-hero__fade {
+        height: 32%;
+    }
+}
+
+.brv-hero__brand-lockup {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 43%;
+    z-index: 5;
+    transform: translateY(-50%);
+    padding-inline: 1.25rem;
+    text-align: center;
+    color: var(--vc-primary);
+    pointer-events: none;
+}
+
+@media (min-width: 640px) {
+    .brv-hero__brand-lockup {
+        top: 45%;
+    }
+}
+
+.brv-hero__brand-inner {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.brv-hero__wordmark {
+    margin: 0 !important;
+    font-family: var(--vc-font-serif) !important;
+    font-size: clamp(2.4rem, 10.5vw, 6.25rem) !important;
+    font-weight: 500 !important;
+    line-height: 0.9 !important;
+    letter-spacing: -0.055em !important;
+    color: var(--vc-primary) !important;
+    text-shadow: 0 4px 10px rgba(69, 29, 18, 0.14);
+    white-space: nowrap;
+}
+
+.brv-hero__reg {
+    margin-left: 0.25rem;
+    font-family: var(--vc-font-sans);
+    font-size: 0.18em;
+    font-weight: 600;
+    letter-spacing: normal;
+    vertical-align: super;
+}
+
+.brv-hero__rule {
+    width: 44%;
+    max-width: 24rem;
+    height: 1px;
+    background: rgba(115, 23, 18, 0.72);
+    margin: 0.85rem auto 0;
+}
+
+.brv-hero__eyebrow {
+    margin: 0.75rem 0 0 !important;
+    font-family: var(--vc-font-sans);
+    font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(115, 23, 18, 0.9);
+}
+
+.brv-hero--concept .brv-hero__inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding: calc(5rem + env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+    .brv-hero--concept .brv-hero__inner {
+        padding: 7rem 2rem 3rem;
+    }
+}
+
+.brv-hero--concept .brv-hero__description {
+    margin: 0 !important;
+    max-width: 42rem;
+    font-family: var(--vc-font-serif) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    font-size: clamp(1.125rem, 2.6vw, 1.875rem) !important;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--vc-primary) !important;
+}
+
+.brv-hero--concept .brv-hero__actions {
+    margin-top: 1.25rem !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 21rem;
+}
+
+@media (min-width: 640px) {
+    .brv-hero--concept .brv-hero__actions {
+        margin-top: 1.5rem !important;
+        flex-direction: row;
+        width: auto;
+        max-width: none;
+        gap: 0.75rem;
+    }
+}
+
+.brv-hero--concept .brv-hero__actions .wp-block-button {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .brv-hero--concept .brv-hero__actions .wp-block-button {
+        width: auto;
+    }
+}
+
+.brv-hero--concept .brv-hero__actions .primary-button .wp-block-button__link {
+    width: 100%;
+    min-height: 3.15rem;
+    padding: 0 1.75rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(115, 23, 18, 0.15) !important;
+    background: var(--vc-primary) !important;
+    color: #fff7ed !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 14px 38px rgba(89, 18, 14, 0.24) !important;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.brv-hero--concept .brv-hero__actions .primary-button .wp-block-button__link:hover {
+    background: var(--vc-primary-hover) !important;
+    box-shadow: 0 18px 48px rgba(89, 18, 14, 0.34) !important;
+    transform: translateY(-2px);
+}
+
+.brv-hero--concept .brv-hero__actions .secondary-button .wp-block-button__link {
+    width: 100%;
+    min-height: 3.15rem;
+    padding: 0 1.75rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(115, 23, 18, 0.38) !important;
+    background: rgba(234, 209, 175, 0.25) !important;
+    color: var(--vc-primary) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.brv-hero--concept .brv-hero__actions .secondary-button .wp-block-button__link:hover {
+    border-color: rgba(115, 23, 18, 0.65) !important;
+    background: rgba(115, 23, 18, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+.brv-hero__discover {
+    display: none;
+    position: absolute;
+    right: 1.5rem;
+    bottom: 2rem;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    font-family: var(--vc-font-sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(115, 23, 18, 0.72);
+    transition: color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+    .brv-hero__discover {
+        display: inline-flex;
+    }
+}
+
+@media (min-width: 1024px) {
+    .brv-hero__discover {
+        right: 3rem;
+    }
+}
+
+.brv-hero__discover:hover {
+    color: var(--vc-primary);
+}
+
+.brv-hero__discover-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(115, 23, 18, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+
+.brv-hero__discover:hover .brv-hero__discover-icon {
+    transform: translateY(4px);
+}
+
+/* ---------- Shared Section Typography & Badges ---------- */
+.brv-section {
+    padding-block: 6rem !important;
+    color: var(--vc-foreground);
+    font-family: var(--vc-font-sans);
+}
+
+.brv-section__badge {
+    display: inline-block;
+    padding: 0.5rem 1rem !important;
+    border-radius: 9999px !important;
+    background: rgba(115, 23, 18, 0.1) !important;
+    color: var(--vc-primary) !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    border: 0 !important;
+}
+
+.brv-section__title {
+    font-family: var(--vc-font-serif) !important;
+    font-weight: 500 !important;
+    font-size: clamp(2.15rem, 4.5vw, 3rem) !important;
+    line-height: 1.15 !important;
+    color: var(--vc-primary) !important;
+    letter-spacing: -0.02em;
+}
+
+.brv-section__description {
+    font-family: var(--vc-font-sans) !important;
+    font-size: 1.125rem !important;
+    color: var(--vc-muted-text) !important;
+    line-height: 1.65;
+}
+
+/* ---------- About Section ---------- */
+.brv-about {
+    background: var(--vc-background) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.brv-about__content > p {
+    color: var(--vc-muted-text) !important;
+    font-size: 1.075rem;
+    line-height: 1.75;
+}
+
+.brv-about__badge {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    border-radius: 0.5rem !important;
+}
+
+.brv-about__badge h3,
+.brv-about__badge p {
+    color: var(--vc-primary-foreground) !important;
+}
+
+.brv-about__decoration {
+    background: var(--vc-secondary) !important;
+}
+
+.brv-feature-card {
+    background: var(--vc-card) !important;
+    border: 1px solid rgba(115, 23, 18, 0.1) !important;
+    border-radius: 0.75rem !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brv-feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(50, 19, 22, 0.08);
+}
+
+.brv-feature-card__icon {
+    background: var(--vc-primary) !important;
+    color: #fff !important;
+    border-radius: 0.5rem !important;
+}
+
+.brv-feature-card h3 {
+    color: var(--vc-primary) !important;
+    font-weight: 600 !important;
+}
+
+.brv-feature-card p {
+    color: var(--vc-muted-text) !important;
+}
+
+/* ---------- Structure Section (harmonized into palette) ---------- */
+.brv-structure {
+    background: var(--vc-muted) !important;
+}
+
+.brv-structure__card {
+    background: var(--vc-card) !important;
+    border: 1px solid var(--vc-border) !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+}
+
+.brv-structure__content h3 {
+    font-family: var(--vc-font-serif);
+    color: var(--vc-primary) !important;
+}
+
+.brv-structure__content p {
+    color: var(--vc-muted-text) !important;
+}
+
+/* ---------- Team Section ---------- */
+.brv-team {
+    background: linear-gradient(to bottom, var(--vc-secondary), var(--vc-background)) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.brv-team-card {
+    background: var(--vc-card) !important;
+    border: 0 !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 20px 45px rgba(50, 19, 22, 0.1) !important;
+    overflow: hidden;
+}
+
+.brv-team-card__shade {
+    background: linear-gradient(to top, #321316 0%, rgba(50, 19, 22, 0.6) 45%, transparent 100%) !important;
+}
+
+.brv-team-card__badge {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    border-radius: 0.375rem !important;
+}
+
+.brv-team-card__overlay h3 {
+    color: #fff8ee !important;
+}
+
+.brv-team-card__overlay p {
+    color: #f8ead8 !important;
+}
+
+.brv-team-card__specialty {
+    color: var(--vc-accent) !important;
+}
+
+.brv-team-card__social .wp-block-button__link {
+    background: var(--vc-card) !important;
+    color: var(--vc-primary) !important;
+    border-radius: 9999px !important;
+}
+
+.brv-team-card__social .wp-block-button__link:hover {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+}
+
+.brv-team-card__body {
+    background: var(--vc-card) !important;
+    color: var(--vc-muted-text) !important;
+}
+
+.brv-team-card__body a {
+    color: var(--vc-primary) !important;
+    font-weight: 600;
+}
+
+.brv-team__cta p {
+    color: var(--vc-muted-text) !important;
+}
+
+.brv-team__cta .primary-button .wp-block-button__link,
+.brv-gallery__cta .primary-button .wp-block-button__link {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    border-radius: 0.5rem !important;
+    border: 0 !important;
+    box-shadow: 0 12px 28px rgba(50, 19, 22, 0.18) !important;
+}
+
+.brv-team__cta .primary-button .wp-block-button__link:hover,
+.brv-gallery__cta .primary-button .wp-block-button__link:hover {
+    background: var(--vc-primary-dark) !important;
+}
+
+/* ---------- Testimonials Section (Full Burgundy + Carousel) ---------- */
+.brv-testimonials {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.brv-testimonials::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 50px,
+        rgba(255, 255, 255, 0.12) 50px,
+        rgba(255, 255, 255, 0.12) 100px
+    );
+}
+
+.brv-testimonials .brv-section__badge {
+    background: rgba(234, 212, 183, 0.12) !important;
+    border: 1px solid rgba(234, 212, 183, 0.3) !important;
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonials .brv-section__title {
+    color: var(--vc-primary-foreground) !important;
+}
+
+.brv-testimonials .brv-section__description {
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonials__grid.is-carousel {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 1.5rem !important;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+}
+
+.brv-testimonials__grid.is-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.brv-testimonials__grid.is-carousel > .brv-testimonial-card {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
+        flex: 0 0 46%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
+        flex: 0 0 31%;
+    }
+}
+
+.brv-testimonial-card {
+    background: var(--vc-primary-dark) !important;
+    border: 1px solid rgba(234, 212, 183, 0.2) !important;
+    border-radius: 0.75rem !important;
+    color: var(--vc-primary-foreground) !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brv-testimonial-card:hover {
+    border-color: rgba(234, 212, 183, 0.5) !important;
+    box-shadow: 0 20px 45px rgba(50, 19, 22, 0.28) !important;
+}
+
+.brv-testimonial-card__quote {
+    background: rgba(234, 212, 183, 0.1) !important;
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonial-card__stars {
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonial-card__comment {
+    color: #f8ead8 !important;
+    font-style: italic !important;
+}
+
+.brv-testimonial-card__author {
+    border-top-color: rgba(234, 212, 183, 0.2) !important;
+}
+
+.brv-testimonial-card__author img {
+    box-shadow: 0 0 0 2px rgba(234, 212, 183, 0.5);
+}
+
+.brv-testimonial-card__author p:first-child {
+    color: var(--vc-primary-foreground) !important;
+    font-weight: 600;
+}
+
+.brv-testimonial-card__author p:last-child {
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonials__stat {
+    background: var(--vc-primary-dark) !important;
+    border: 1px solid rgba(234, 212, 183, 0.2) !important;
+    border-radius: 0.75rem !important;
+}
+
+.brv-testimonials__stat h3 {
+    color: var(--vc-accent) !important;
+}
+
+.brv-testimonials__stat p {
+    color: #f8ead8 !important;
+}
+
+/* ---------- Products Section ---------- */
+.brv-products {
+    background: linear-gradient(to bottom, var(--vc-background), var(--vc-secondary)) !important;
+}
+
+.brv-product-card {
+    background: var(--vc-card) !important;
+    border: 0 !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 12px 32px rgba(50, 19, 22, 0.08) !important;
+    overflow: hidden;
+}
+
+.brv-product-card:hover {
+    box-shadow: 0 22px 48px rgba(50, 19, 22, 0.14) !important;
+}
+
+.brv-product-card__media {
+    background: var(--vc-secondary) !important;
+}
+
+.brv-product-card__category {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+}
+
+.brv-product-card__stars {
+    color: var(--vc-primary) !important;
+}
+
+.brv-product-card h3 {
+    color: var(--vc-foreground) !important;
+}
+
+.brv-product-card__description {
+    color: var(--vc-muted-text) !important;
+}
+
+.brv-product-card__price {
+    color: var(--vc-primary) !important;
+}
+
+.brv-quantity {
+    background: var(--vc-secondary) !important;
+    color: var(--vc-primary) !important;
+    border-radius: 0.5rem !important;
+}
+
+.brv-quantity .wp-block-button__link {
+    color: var(--vc-primary) !important;
+    background: transparent !important;
+}
+
+.brv-product-card__add .wp-block-button__link {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    border-radius: 0.5rem !important;
+    border: 0 !important;
+}
+
+.brv-product-card__add .wp-block-button__link:hover {
+    background: var(--vc-primary-dark) !important;
+}
+
+.brv-product-order {
+    background: var(--vc-card) !important;
+    border: 1px solid var(--vc-border) !important;
+    color: var(--vc-foreground) !important;
+}
+
+.brv-product-order__cta {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+}
+
+/* ---------- Gallery Section (Masonry + Burgundy Overlay) ---------- */
+.brv-gallery {
+    background: var(--vc-background) !important;
+}
+
+.brv-gallery__grid {
+    display: block !important;
+    columns: 1;
+    column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .brv-gallery__grid {
+        columns: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .brv-gallery__grid {
+        columns: 3;
+    }
+}
+
+@media (min-width: 1280px) {
+    .brv-gallery__grid {
+        columns: 4;
+    }
+}
+
+.brv-gallery__item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem !important;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(50, 19, 22, 0.12);
+}
+
+.brv-gallery__overlay {
+    background: linear-gradient(to top, rgba(78, 17, 21, 0.92), rgba(78, 17, 21, 0.4), transparent) !important;
+}
+
+.brv-gallery__overlay p:last-child {
+    color: var(--vc-accent) !important;
+}
+
+.brv-gallery__cta p {
+    color: var(--vc-muted-text) !important;
+}
+
+/* ---------- Artists & CTA Sections (harmonized into palette) ---------- */
+.brv-artists {
+    background: var(--vc-secondary) !important;
+}
+
+.brv-artist-card {
+    background: var(--vc-card) !important;
+    border: 1px solid var(--vc-border) !important;
+    border-radius: 0.75rem !important;
+}
+
+.brv-artist-card h3 {
+    color: var(--vc-primary) !important;
+}
+
+.brv-artist-card p {
+    color: var(--vc-muted-text) !important;
+}
+
+.brv-cta .wp-block-cover__background {
+    background-color: var(--vc-deep) !important;
+}
+
+.brv-cta h2 {
+    font-family: var(--vc-font-serif) !important;
+    font-weight: 500 !important;
+    color: var(--vc-primary-foreground) !important;
+}
+
+.brv-cta .primary-button .wp-block-button__link {
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(234, 212, 183, 0.25) !important;
+}
+
+/* ---------- Footer (Deep Burgundy #321316) ---------- */
+.brv-footer {
+    background: var(--vc-deep) !important;
+    color: var(--vc-primary-foreground) !important;
+    padding-block: 4rem !important;
+}
+
+.brv-footer__grid {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+    .brv-footer__grid {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+}
+
+.brv-footer__logo {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: var(--vc-secondary);
+    margin: 0 0 1rem !important;
+}
+
+.brv-footer__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.brv-footer__brand h2 {
+    font-family: var(--vc-font-serif) !important;
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    color: var(--vc-primary-foreground) !important;
+    margin: 0 0 0.5rem !important;
+}
+
+.brv-footer__brand p,
+.brv-footer__contact p {
+    color: var(--vc-accent) !important;
+    margin: 0 0 0.5rem !important;
+    overflow-wrap: anywhere;
+}
+
+.brv-footer__links h3,
+.brv-footer__contact h3 {
+    font-family: var(--vc-font-sans) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: var(--vc-primary-foreground) !important;
+    margin: 0 0 1rem !important;
+}
+
+.brv-footer__links a,
+.brv-footer__contact a {
+    color: var(--vc-accent) !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.brv-footer__links a:hover,
+.brv-footer__contact a:hover {
+    color: #fff !important;
+}
+
+.brv-footer__social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.brv-footer__social a {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: var(--vc-primary) !important;
+    color: var(--vc-primary-foreground) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.brv-footer__social a:hover {
+    background: var(--vc-primary-dark) !important;
+    transform: scale(1.08);
+}
+
+.brv-footer__social svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.brv-footer__copyright {
+    border-top: 1px solid rgba(234, 212, 183, 0.2) !important;
+    padding-top: 2rem !important;
+    text-align: center;
+}
+
+.brv-footer__copyright p {
+    color: var(--vc-accent) !important;
+    margin: 0 !important;
+}
