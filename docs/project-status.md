@@ -2,6 +2,13 @@
 
 Ponto de partida para próximas implementações (humanos e agentes de IA).
 
+## 0. Diretrizes Obrigatórias (Humanos e Agentes de IA)
+- **Início de toda sessão:** consultar `docs/project-status.md` antes de planejar ou alterar código.
+- **Toda alteração no tema:** incrementar a versão (SemVer) em **ambos** os arquivos:
+  1. `style.css` (`Version: X.Y.Z`)
+  2. `functions.php` (`define( 'BRV_THEME_VERSION', 'X.Y.Z' );`)
+- **Atualizar este arquivo:** registrar cada nova alteração, arquivos tocados e pendências em `docs/project-status.md`.
+
 ---
 
 ## 1. Tecnologia Usada
@@ -27,12 +34,12 @@ Ponto de partida para próximas implementações (humanos e agentes de IA).
 - **Pasta:** `wp-content/themes/brv-theme`
 - **Nome:** `Vilela Concept — Barbearia Roger Vilela`
 - **Text Domain:** `villela-barbearia`
-- **Versão atual:** `2.0.0` (definida em `style.css` e `BRV_THEME_VERSION` em `functions.php`)
+- **Versão atual:** `2.4.0` (definida em `style.css` e `BRV_THEME_VERSION` em `functions.php`)
 - **Branch ativa:** `feat/vilela-concept-theme`
 - **Ambiente local:** `http://barbeariarogervilela.local/`
 - **Figma Make:** `https://www.figma.com/make/zYhGRhlMmztAjUCmUkpEhk/barbearia-roger-vilela?p=f&t=4tbobRT9zUDyVYWK-0`
 - **Rotas virtuais (PHP):** `/agendar/` e `/admin/` (sem alterar banco; usam `header.php` e `footer.php`).
-- **Homepage:** `templates/front-page.html` carrega `parts/header.html` → patterns (`hero`, `about`, `structure`, `team`, `testimonials`, `products`, `gallery`, `artists`, `cta`) → `parts/footer.html`.
+- **Homepage:** `templates/front-page.html` carrega `parts/header.html` → patterns (`hero`, `about`, `team`, `testimonials`, `products`, `gallery`) → `parts/footer.html` (espelhando 1:1 as 6 seções de `LandingPage.tsx` no Figma Make). Patterns extras (`structure`, `artists`, `cta`) permanecem registrados em `patterns/` mas fora da home.
 
 ### Design Tokens (Vilela Concept)
 | Token | Valor |
@@ -53,8 +60,10 @@ Ponto de partida para próximas implementações (humanos e agentes de IA).
 | `--vc-font-sans` | `'Manrope', ui-sans-serif, system-ui, sans-serif` |
 
 ### Assets Locais (`assets/`)
+- `assets/IMG_8271-1.PNG` — arte original da hero desktop do Figma Make (`Vilela Concept® — BARBEARIA & IDENTIDADE MASCULINA`).
 - `assets/logo-vilela-concept.jpg` — novo monograma `VC®` (copiado do Figma Make `Logo_novo_RogerJPG.jpeg`, 1600×900).
 - `assets/vilela-texture-mobile.jpg` — textura pergaminho vertical (copiada do Figma Make `Vilela_texture_mobile.jpg`, 225×941).
+- `assets/favicon.png` (512×512), `assets/favicon-192x192.png` (192×192), `assets/apple-touch-icon.png` (180×180), `assets/favicon-32x32.png` (32×32) — favicons quadrados gerados a partir do centro de `logo-vilela-concept.jpg`.
 - `assets/logo.png` — logo antigo (mantido como backup).
 
 ---
@@ -88,10 +97,58 @@ Ponto de partida para próximas implementações (humanos e agentes de IA).
 - **Assets:** adicionados `assets/logo-vilela-concept.jpg` e `assets/vilela-texture-mobile.jpg`.
 - **Git:** adicionado `.gitignore` (1 linha).
 
-### `2.0.0` (atual, não commitado ainda)
+### `2.0.0`
 - `style.css`: `Theme Name` → `Vilela Concept — Barbearia Roger Vilela`, `Description` atualizada, `Version: 2.0.0`.
 - `functions.php`: adicionada constante `BRV_THEME_VERSION` (`'2.0.0'`) e usada em `wp_enqueue_style('brv-style')` e `wp_enqueue_script('brv-interactions')`.
-- `docs/project-status.md`: criado este documento de estado e histórico.
+- `docs/project-status.md`: criado documento de estado e histórico.
+
+### `2.1.0`
+- **Diretrizes:** adicionada seção `0. Diretrizes Obrigatórias` em `docs/project-status.md` (consultar no início de cada sessão + sempre atualizar versão em `style.css` e `functions.php`).
+- **Carrossel de depoimentos (`brv-animations.js`, `style.css`):** corrigido travamento de `scrollLeft += 0.5` usando acumulador float + clonagem de slides para loop infinito contínuo + removido `scroll-snap-type` conflitante + botões `‹` / `›` acessíveis + suporte a drag/touch/teclado + pausa no hover/focus.
+- **CTA da 4ª seção — Equipe (`style.css`):** centralizados `.brv-team__cta`, `.brv-gallery__cta` e seus `.wp-block-buttons` (`justify-content: center !important`).
+- **Footer (`style.css`):** corrigida quebra de grade causada por `.brv-footer__brand { grid-column: span 2 }` herdado de regra antiga; resetados `grid-column: auto`, margens constrained do Gutenberg e `margin: 0` da imagem circular.
+- **Favicon (`functions.php`, `assets/`):** gerados favicons PNG quadrados (`32×32`, `180×180`, `192×192`, `512×512`) a partir do monograma `VC®` e injetados via `villela_barbearia_favicon()` em `wp_head`, `admin_head` e `login_head` (respeitando `has_site_icon()`).
+- **Versão:** incrementada para `2.1.0` em `style.css` e `functions.php`.
+
+### `2.1.1`
+- **Carrossel de depoimentos fidedigno ao Figma (`brv-animations.js`, `style.css`):** removidas setas de navegação (`‹` / `›`) e wrapper; expandido full-bleed (`width: 100vw`, sem container); loop contínuo automático e fluido (`speed: 0.5`, acumulador float); pausa **apenas** no hover do mouse ou touch; larguras responsivas fiéis ao Figma (`90%` / `46%` / `30%` / `clamp(25%, 26rem, 30%)`).
+- **Versão:** incrementada para `2.1.1` em `style.css` e `functions.php`.
+
+### `2.1.2`
+- **Dimensões dos cards de depoimentos (`style.css`):**
+  - Largura ajustada para `basis - 1.5rem` (descontando gutter `pl-6` de 24px do Figma Make): `calc(90% - 1.5rem)` / `calc(46% - 1.5rem)` / `calc(30% - 1.5rem)` / `calc(clamp(25%, 26rem, 30%) - 1.5rem)`.
+  - `align-items: stretch` no trilho + `height: auto; align-self: stretch` nos cards para altura uniforme.
+  - Avatar `<figure class="wp-block-image">` travado em `48×48px` (`3rem`) circular com `ring-2` (`box-shadow: 0 0 0 2px rgba(234,212,183,0.5)`).
+  - Padding `24px`, quote `48×48px`, ícone `24×24px`, comentário `16px / 1.625`, autor alinhado na base (`margin-top: auto`).
+- **Versão:** incrementada para `2.1.2` em `style.css` e `functions.php`.
+
+### `2.2.0`
+- **Seção Nossa Loja (`patterns/products.php`):** badge corrigido `PERFUMARIA MASCULINA - ROGER VILELA` → `Nossa Loja` (alinhado ao Figma Make). Demais badges checados (`Sobre Nós`, `Nossa Equipe`, `Depoimentos`, `Galeria`).
+- **Fontes (`functions.php`):** confirmado carregamento de `Bodoni Moda` (italic/upright 400–600) e `Manrope` (400–700) — mesmo par do Figma Make, com ordem de eixos CSS2 válida (`ital,opsz,wght`); adicionados `preconnect` resource hints para `fonts.googleapis.com` e `fonts.gstatic.com`.
+- **Cards de produtos (`style.css`):** clonado layout do Figma Make (`h-64` imagem sem margem de `<figure>`, badge `rounded-md`, `p-6`, estrelas `#731712`, preço `24px`, seletor de quantidade `#eadbc8` `min-h-44px`, botão `Adicionar` `#731712` full-width `min-h-44px`).
+- **Botões adicionar/remover produto (`brv-animations.js`, `style.css`):**
+  - Corrigido bug em `valueNode` (escrevia `textContent` na `<div>` externa e destruía o `<button>` interno no primeiro clique).
+  - Clicar `Adicionar` com contador em `0` agora adiciona `1` unidade (idêntico ao Figma Make).
+  - Adicionado botão `×` (`.brv-product-order__remove`) em cada item do resumo de pedido para remover produtos diretamente.
+- **Versão:** incrementada para `2.2.0` em `style.css` e `functions.php`.
+
+### `2.3.0`
+- **Conversão de preço no carrinho (`brv-animations.js`):** corrigido bug crítico onde `.replace(/[R$\s.]/g, '')` removia o ponto decimal de `data-price="109.90"`, transformando R$ 109,90 em R$ 10.990,00. Criada função `parsePrice()` que trata tanto formato numérico (`109.90`) quanto formato BRL (`R$ 109,90` / `R$ 1.234,56`). `readCart()` também corrige automaticamente itens antigos corrompidos no `localStorage`.
+- **Hero background (`patterns/hero.php`, `style.css`):** *(revertido na `2.3.1`)* tentou usar `logo-vilela-concept.jpg` no desktop.
+- **Menu quebrado (`style.css`):** removido `display: inline-flex` incondicional do botão hambúrguer `.wp-block-navigation__responsive-container-open` (que aparecia quebrado no desktop). Agora exibe links em linha única (`nowrap`) em `≥ 1024px` e apenas o botão hambúrguer alinhado à direita em `< 1024px`. Removida duplicação do seletor `::after` no underline.
+- **Versão:** incrementada para `2.3.0` em `style.css` e `functions.php`.
+
+### `2.3.1`
+- **Hero revertida (`patterns/hero.php`, `style.css`):** removida substituição incorreta de `logo-vilela-concept.jpg` (monograma `VC®`) no background desktop. Restaurada textura pergaminho `vilela-texture-mobile.jpg` + lockup tipográfico `Vilela Concept®` até receber o arquivo original `IMG_8271-1.PNG`.
+- **Versão:** incrementada para `2.3.1` em `style.css` e `functions.php`.
+
+### `2.3.2`
+- **Hero desktop original aplicada (`patterns/hero.php`, `style.css`):** conectada arte oficial `assets/IMG_8271-1.PNG` no desktop (`≥ 1024px`) com `object-cover object-center`, ocultando lockup de texto, tint e textura mobile (exatamente como `HeroSection.tsx` do Figma Make). Mobile mantém `vilela-texture-mobile.jpg` + lockup tipográfico `Vilela Concept®`.
+- **Versão:** incrementada para `2.3.2` em `style.css` e `functions.php`.
+
+### `2.4.0` (atual, não commitado ainda)
+- **Seções da home alinhadas 1:1 ao Figma Make (`templates/front-page.html`):** removidas as 3 seções excedentes `structure`, `artists` e `cta` (antes do footer). Ordem final: `header` → `hero` → `about` → `team` → `testimonials` → `products` → `gallery` → `footer`.
+- **Versão:** incrementada para `2.4.0` em `style.css` e `functions.php`.
 
 ---
 

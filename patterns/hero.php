@@ -9,12 +9,13 @@ register_block_pattern(
 <!-- wp:group {"align":"full","className":"brv-hero brv-hero--concept","anchor":"home"} -->
 <div class="wp-block-group alignfull brv-hero brv-hero--concept" id="home">
 	<div class="brv-hero__backdrop" aria-hidden="true">
-		<img src="/wp-content/themes/brv-theme/assets/vilela-texture-mobile.jpg" alt="" class="brv-hero__texture" />
+		<img src="/wp-content/themes/brv-theme/assets/IMG_8271-1.PNG" alt="Vilela Concept — Barbearia e Identidade Masculina" class="brv-hero__texture brv-hero__texture--desktop" />
+		<img src="/wp-content/themes/brv-theme/assets/vilela-texture-mobile.jpg" alt="" class="brv-hero__texture brv-hero__texture--mobile" />
 		<div class="brv-hero__tint"></div>
 		<div class="brv-hero__fade"></div>
 	</div>
 
-	<div class="brv-hero__brand-lockup" aria-hidden="false">
+	<div class="brv-hero__brand-lockup" aria-hidden="true">
 		<div class="brv-hero__brand-inner">
 			<h1 class="brv-hero__wordmark">Vilela Concept<sup class="brv-hero__reg">®</sup></h1>
 			<div class="brv-hero__rule" aria-hidden="true"></div>
