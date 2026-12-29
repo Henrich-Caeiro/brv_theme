@@ -1,7 +1,11 @@
 <?php
 /**
- * Villela Barbearia block theme setup.
+ * Vilela Concept (Barbearia Roger Vilela) block theme setup.
  */
+if ( ! defined( 'BRV_THEME_VERSION' ) ) {
+    define( 'BRV_THEME_VERSION', '2.0.0' );
+}
+
 function villela_barbearia_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
@@ -25,8 +29,8 @@ function villela_barbearia_enqueue_assets() {
         array(),
         null
     );
-    wp_enqueue_style( 'brv-style', get_stylesheet_uri(), array( 'brv-fonts' ), filemtime( get_theme_file_path( 'style.css' ) ) );
-    wp_enqueue_script( 'brv-interactions', get_theme_file_uri( 'brv-animations.js' ), array(), filemtime( get_theme_file_path( 'brv-animations.js' ) ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+    wp_enqueue_style( 'brv-style', get_stylesheet_uri(), array( 'brv-fonts' ), BRV_THEME_VERSION );
+    wp_enqueue_script( 'brv-interactions', get_theme_file_uri( 'brv-animations.js' ), array(), BRV_THEME_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'villela_barbearia_enqueue_assets' );
 
