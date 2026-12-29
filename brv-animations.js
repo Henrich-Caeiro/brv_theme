@@ -12,10 +12,44 @@
   var cartTotal = document.querySelector('.brv-cart-total');
   var emptyCartMarkup = cartItems ? cartItems.innerHTML : '';
 
+  function parsePrice(raw) {
+    var str = String(raw == null ? '0' : raw).trim();
+    if (!str) return 0;
+    // Plain numeric format from data-price (e.g. "109.90" or "109")
+    if (/^\d+(\.\d+)?$/.test(str)) {
+      var direct = Number(str);
+      return Number.isFinite(direct) ? direct : 0;
+    }
+    // Strip currency symbols and whitespace
+    str = str.replace(/[R$\s]/g, '');
+    // Brazilian format (e.g. "1.234,56" or "109,90")
+    if (str.indexOf(',') !== -1) {
+      str = str.replace(/\./g, '').replace(',', '.');
+    }
+    var parsed = Number(str);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
   function readCart() {
     try {
       var stored = JSON.parse(localStorage.getItem(cartKey) || '[]');
-      return Array.isArray(stored) ? stored : [];
+      if (!Array.isArray(stored)) return [];
+      // Heal any previously corrupted prices (e.g. 10990 instead of 109.90) from DOM data-price.
+      var priceMap = {};
+      document.querySelectorAll('.brv-product-card[data-product-id]').forEach(function (card) {
+        priceMap[card.getAttribute('data-product-id')] = parsePrice(card.getAttribute('data-price'));
+      });
+      return stored.map(function (item) {
+        var id = item && item.id;
+        var price = (id && priceMap[id] > 0) ? priceMap[id] : parsePrice(item && item.price);
+        return {
+          id: id,
+          name: item.name,
+          category: item.category || 'Geral',
+          price: price,
+          qty: Math.max(0, Number(item.qty) || 0)
+        };
+      }).filter(function (item) { return item.qty > 0; });
     } catch (error) {
       return [];
     }
@@ -36,12 +70,12 @@
     var name = (card && card.getAttribute('data-name')) || (card && card.querySelector('h3') && card.querySelector('h3').textContent) || 'Produto';
     var category = (card && card.getAttribute('data-category')) || 'Geral';
     var priceText = (card && card.getAttribute('data-price')) || (card && card.querySelector('.brv-product-card__price') && card.querySelector('.brv-product-card__price').textContent) || '0';
-    var price = Number(String(priceText).replace(/[R$\s.]/g, '').replace(',', '.')); 
+    var price = parsePrice(priceText);
     return {
       id: (card && card.getAttribute('data-product-id')) || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name: name,
       category: category,
-      price: Number.isFinite(price) ? price : 0
+      price: price
     };
   }
 
@@ -87,7 +121,7 @@
       return;
     }
     itemsWrap.innerHTML = cart.map(function (item) {
-      return '<div class="brv-product-order__item"><span>' + item.name + ' × ' + item.qty + '</span><strong>' + money(item.price * item.qty) + '</strong></div>';
+      return '<div class="brv-product-order__item"><span class="brv-product-order__name">' + item.name + ' × ' + item.qty + '</span><span class="brv-product-order__meta"><strong>' + money(item.price * item.qty) + '</strong><button type="button" class="brv-product-order__remove" data-brv-remove="' + item.id + '" aria-label="Remover ' + item.name + '">×</button></span></div>';
     }).join('');
     totalNode.textContent = money(total);
     orderButton.disabled = false;
@@ -144,39 +178,75 @@
 
   function initTestimonialsCarousel() {
     var track = document.querySelector('.brv-testimonials__grid');
-    if (!track || track.children.length < 2) return;
+    if (!track || track.dataset.brvCarouselInit === '1') return;
+    var originalCards = Array.prototype.slice.call(track.children);
+    if (originalCards.length < 2) return;
+
+    track.dataset.brvCarouselInit = '1';
     track.classList.add('is-carousel');
     track.setAttribute('aria-roledescription', 'carrossel');
     track.setAttribute('aria-label', 'Depoimentos');
     track.setAttribute('tabindex', '0');
 
+    // Clone original items once for a seamless infinite loop.
+    originalCards.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+
+    track.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      var firstCard = originalCards[0];
+      var cardWidth = firstCard ? firstCard.getBoundingClientRect().width + 24 : 340;
+      track.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * cardWidth, behavior: 'smooth' });
+    });
+
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    // Float accumulator prevents Chrome/Safari integer rounding from stalling scrollLeft.
+    var pos = 0;
+    var speed = 0.5;
     var paused = false;
     var rafId = null;
 
+    function getHalfWidth() {
+      return track.scrollWidth / 2;
+    }
+
     function step() {
-      if (!paused && track.scrollWidth > track.clientWidth) {
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
-          track.scrollLeft = 0;
-        } else {
-          track.scrollLeft += 0.5;
+      if (!paused) {
+        var half = getHalfWidth();
+        if (half > 0 && track.scrollWidth > track.clientWidth) {
+          pos += speed;
+          if (pos >= half) {
+            pos -= half;
+          }
+          track.scrollLeft = pos;
         }
+      } else {
+        pos = track.scrollLeft;
       }
       rafId = window.requestAnimationFrame(step);
     }
 
+    // Pause only on mouse hover or touch (matching Figma Make).
     track.addEventListener('mouseenter', function () { paused = true; });
-    track.addEventListener('mouseleave', function () { paused = false; });
-    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
-    track.addEventListener('touchend', function () { paused = false; }, { passive: true });
-    track.addEventListener('keydown', function (event) {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      var delta = Math.max(280, Math.round(track.clientWidth * 0.45));
-      track.scrollBy({ left: event.key === 'ArrowRight' ? delta : -delta, behavior: 'smooth' });
+    track.addEventListener('mouseleave', function () {
+      pos = track.scrollLeft;
+      paused = false;
     });
+    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function () {
+      pos = track.scrollLeft;
+      paused = false;
+    }, { passive: true });
+    track.addEventListener('touchcancel', function () {
+      pos = track.scrollLeft;
+      paused = false;
+    }, { passive: true });
 
     rafId = window.requestAnimationFrame(step);
     window.addEventListener('beforeunload', function () {
@@ -186,26 +256,33 @@
 
   function bindProductControls() {
     document.querySelectorAll('.brv-product-card').forEach(function (card) {
-      var valueNode = card.querySelector('.brv-quantity__value');
-      var decrease = card.querySelector('.brv-quantity__decrease');
-      var increase = card.querySelector('.brv-quantity__increase');
-      var addButton = card.querySelector('.brv-product-card__add');
+      var valueWrap = card.querySelector('.brv-quantity__value');
+      var valueNode = (valueWrap && valueWrap.querySelector('button, a')) || valueWrap;
+      var decrease = card.querySelector('.brv-quantity__decrease button, .brv-quantity__decrease a') || card.querySelector('.brv-quantity__decrease');
+      var increase = card.querySelector('.brv-quantity__increase button, .brv-quantity__increase a') || card.querySelector('.brv-quantity__increase');
+      var addButton = card.querySelector('.brv-product-card__add button, .brv-product-card__add a') || card.querySelector('.brv-product-card__add');
+
+      function readQty() {
+        return Math.max(0, parseInt((valueNode && valueNode.textContent) || '0', 10) || 0);
+      }
+
+      function writeQty(n) {
+        if (valueNode) valueNode.textContent = String(Math.max(0, n));
+      }
 
       if (decrease) {
+        decrease.setAttribute('aria-label', 'Diminuir quantidade');
         decrease.addEventListener('click', function (event) {
           event.preventDefault();
-          if (!valueNode) return;
-          var quantity = Number(valueNode.textContent || 0);
-          valueNode.textContent = String(Math.max(0, quantity - 1));
+          writeQty(readQty() - 1);
         });
       }
 
       if (increase) {
+        increase.setAttribute('aria-label', 'Aumentar quantidade');
         increase.addEventListener('click', function (event) {
           event.preventDefault();
-          if (!valueNode) return;
-          var quantity = Number(valueNode.textContent || 0);
-          valueNode.textContent = String(Math.max(0, quantity + 1));
+          writeQty(readQty() + 1);
         });
       }
 
@@ -213,8 +290,8 @@
         addButton.addEventListener('click', function (event) {
           event.preventDefault();
           var productData = getProductCardData(card);
-          var quantity = Math.max(0, Number(valueNode && valueNode.textContent) || 0);
-          if (!quantity) return;
+          // Match Figma Make: if counter is 0, clicking Adicionar adds 1 unit.
+          var quantity = readQty() || 1;
           var existing = cart.find(function (item) { return item.id === productData.id; });
           if (existing) {
             existing.qty += quantity;
@@ -222,7 +299,7 @@
             cart.push({ id: productData.id, name: productData.name, category: productData.category, price: productData.price, qty: quantity });
           }
           persistCart();
-          if (valueNode) valueNode.textContent = '0';
+          writeQty(0);
           renderCart();
           renderOrder();
           setCartOpen(true);

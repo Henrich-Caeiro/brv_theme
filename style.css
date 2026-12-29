@@ -3,7 +3,7 @@ Theme Name: Vilela Concept — Barbearia Roger Vilela
 Theme URI: https://example.com/villela-barbearia
 Author: Seu Nome
 Description: Tema Gutenberg Vilela Concept para a Barbearia Roger Vilela, com visual premium, elegante e moderno.
-Version: 2.0.0
+Version: 2.4.0
 Text Domain: villela-barbearia
 */
 
@@ -2982,17 +2982,35 @@ body {
 }
 
 .site-nav {
+    display: flex;
+    align-items: center;
     gap: 1rem;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.site-nav .wp-block-navigation__container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 @media (min-width: 1280px) {
-    .site-nav {
+    .site-nav,
+    .site-nav .wp-block-navigation__container {
         gap: 1.5rem;
     }
 }
 
-.site-nav a,
-.site-nav .wp-block-navigation-item__content {
+.site-nav .wp-block-navigation-item {
+    white-space: nowrap;
+}
+
+.site-nav .wp-block-navigation-item__content,
+.site-nav > a {
     position: relative;
     padding-block: 0.5rem;
     font-family: var(--vc-font-sans);
@@ -3000,11 +3018,12 @@ body {
     font-weight: 500;
     color: rgba(115, 23, 18, 0.85) !important;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.3s ease;
 }
 
-.site-nav a::after,
-.site-nav .wp-block-navigation-item__content::after {
+.site-nav .wp-block-navigation-item__content::after,
+.site-nav > a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -3017,29 +3036,72 @@ body {
     transition: transform 0.3s ease-out;
 }
 
-.site-nav a:hover,
-.site-nav .wp-block-navigation-item__content:hover {
+.site-nav .wp-block-navigation-item__content:hover,
+.site-nav > a:hover {
     color: var(--vc-primary) !important;
 }
 
-.site-nav a:hover::after,
-.site-nav .wp-block-navigation-item__content:hover::after {
+.site-nav .wp-block-navigation-item__content:hover::after,
+.site-nav > a:hover::after {
     transform: scaleX(1);
 }
 
+/* Mobile hamburger button: ONLY below 1024px (lg:hidden in Figma Make) */
 .site-nav .wp-block-navigation__responsive-container-open {
     color: var(--vc-primary) !important;
     width: 2.5rem;
     height: 2.5rem;
+    border: 0;
     border-radius: 9999px;
-    display: inline-flex;
+    background: transparent;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .site-nav .wp-block-navigation__responsive-container-open:hover {
     background: rgba(115, 23, 18, 0.1);
+}
+
+@media (max-width: 1023px) {
+    .site-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+        display: none !important;
+    }
+
+    .site-nav .wp-block-navigation__responsive-container-open {
+        display: inline-flex !important;
+    }
+
+    .site-header .site-actions {
+        order: 2;
+    }
+
+    .site-header .site-nav {
+        order: 3;
+        flex: 0 0 auto;
+    }
+
+    .site-header .site-brand__link {
+        order: 1;
+        margin-right: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-nav .wp-block-navigation__responsive-container-open {
+        display: none !important;
+    }
+
+    .site-nav .wp-block-navigation__responsive-container {
+        display: flex !important;
+        position: static !important;
+        visibility: visible !important;
+        background: transparent !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
 }
 
 .site-nav .wp-block-navigation__responsive-container.is-menu-open {
@@ -3122,6 +3184,26 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center;
+}
+
+.brv-hero--concept .brv-hero__texture--desktop {
+    display: none;
+}
+
+.brv-hero--concept .brv-hero__texture--mobile {
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .brv-hero--concept .brv-hero__texture--desktop {
+        display: block;
+    }
+
+    .brv-hero--concept .brv-hero__texture--mobile,
+    .brv-hero--concept .brv-hero__tint,
+    .brv-hero--concept .brv-hero__brand-lockup {
+        display: none !important;
+    }
 }
 
 .brv-hero--concept .brv-hero__tint {
@@ -3543,8 +3625,24 @@ body {
     font-weight: 600;
 }
 
+.brv-team__cta,
+.brv-gallery__cta {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center !important;
+}
+
+.brv-team__cta .wp-block-buttons,
+.brv-gallery__cta .wp-block-buttons {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100%;
+}
+
 .brv-team__cta p {
     color: var(--vc-muted-text) !important;
+    text-align: center !important;
 }
 
 .brv-team__cta .primary-button .wp-block-button__link,
@@ -3601,40 +3699,62 @@ body {
 .brv-testimonials__grid.is-carousel {
     display: flex !important;
     flex-wrap: nowrap !important;
+    align-items: stretch !important;
     overflow-x: auto !important;
     gap: 1.5rem !important;
-    padding-bottom: 1rem;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding-inline: 1.5rem !important;
+    padding-bottom: 0.5rem;
+    box-sizing: border-box;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    scroll-snap-type: x proximity;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .brv-testimonials__grid.is-carousel::-webkit-scrollbar {
     display: none;
 }
 
+/* Figma Make CarouselItem basis minus pl-6 (24px) gutter */
 .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
-    flex: 0 0 88%;
-    scroll-snap-align: start;
+    flex: 0 0 calc(90% - 1.5rem) !important;
+    min-width: 0;
+    height: auto !important;
+    align-self: stretch;
+    box-sizing: border-box;
 }
 
 @media (min-width: 768px) {
     .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
-        flex: 0 0 46%;
+        flex: 0 0 calc(46% - 1.5rem) !important;
     }
 }
 
 @media (min-width: 1024px) {
     .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
-        flex: 0 0 31%;
+        flex: 0 0 calc(30% - 1.5rem) !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    .brv-testimonials__grid.is-carousel > .brv-testimonial-card {
+        flex: 0 0 calc(clamp(25%, 26rem, 30%) - 1.5rem) !important;
     }
 }
 
 .brv-testimonial-card {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 1.5rem !important;
     background: var(--vc-primary-dark) !important;
     border: 1px solid rgba(234, 212, 183, 0.2) !important;
     border-radius: 0.75rem !important;
     color: var(--vc-primary-foreground) !important;
+    box-sizing: border-box;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -3644,30 +3764,90 @@ body {
 }
 
 .brv-testimonial-card__quote {
+    width: 3rem !important;
+    height: 3rem !important;
+    flex: 0 0 3rem;
+    margin: 0 0 1rem !important;
     background: rgba(234, 212, 183, 0.1) !important;
     color: var(--vc-accent) !important;
 }
 
+.brv-testimonial-card__quote svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+}
+
 .brv-testimonial-card__stars {
+    height: 1.25rem !important;
+    gap: 0.25rem !important;
+    margin: 0 0 1rem !important;
+    font-size: 1.125rem !important;
+    line-height: 1.25rem !important;
     color: var(--vc-accent) !important;
 }
 
 .brv-testimonial-card__comment {
+    flex: 1 1 auto !important;
+    margin: 0 0 1.5rem !important;
+    font-size: 1rem !important;
+    line-height: 1.625 !important;
     color: #f8ead8 !important;
     font-style: italic !important;
 }
 
 .brv-testimonial-card__author {
-    border-top-color: rgba(234, 212, 183, 0.2) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-top: auto !important;
+    padding-top: 1rem !important;
+    border-top: 1px solid rgba(234, 212, 183, 0.2) !important;
+}
+
+.brv-testimonial-card__author .wp-block-image,
+.brv-testimonial-card__author figure {
+    width: 3rem !important;
+    height: 3rem !important;
+    flex: 0 0 3rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    box-shadow: 0 0 0 2px rgba(234, 212, 183, 0.5);
+    background: rgba(234, 212, 183, 0.1);
 }
 
 .brv-testimonial-card__author img {
-    box-shadow: 0 0 0 2px rgba(234, 212, 183, 0.5);
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    object-fit: cover !important;
+    box-shadow: none !important;
+}
+
+.brv-testimonial-card__author .wp-block-group {
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.brv-testimonial-card__author p {
+    margin: 0 !important;
+    line-height: 1.4 !important;
 }
 
 .brv-testimonial-card__author p:first-child {
     color: var(--vc-primary-foreground) !important;
-    font-weight: 600;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+.brv-testimonial-card__author p:last-child {
+    color: var(--vc-accent) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
 }
 
 .brv-testimonial-card__author p:last-child {
@@ -3688,79 +3868,294 @@ body {
     color: #f8ead8 !important;
 }
 
-/* ---------- Products Section ---------- */
+/* ---------- Products Section (Clone Figma Make ProductsSection) ---------- */
 .brv-products {
     background: linear-gradient(to bottom, var(--vc-background), var(--vc-secondary)) !important;
 }
 
+.brv-products__grid {
+    gap: 2rem !important;
+    align-items: stretch;
+}
+
 .brv-product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100%;
     background: var(--vc-card) !important;
     border: 0 !important;
     border-radius: 0.75rem !important;
-    box-shadow: 0 12px 32px rgba(50, 19, 22, 0.08) !important;
+    box-shadow: 0 10px 15px -3px rgba(50, 19, 22, 0.1), 0 4px 6px -4px rgba(50, 19, 22, 0.08) !important;
     overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .brv-product-card:hover {
-    box-shadow: 0 22px 48px rgba(50, 19, 22, 0.14) !important;
+    box-shadow: 0 25px 50px -12px rgba(50, 19, 22, 0.22) !important;
 }
 
 .brv-product-card__media {
+    position: relative;
+    height: 16rem !important;
     background: var(--vc-secondary) !important;
+    overflow: hidden;
+    margin: 0 !important;
+}
+
+.brv-product-card__media .wp-block-image,
+.brv-product-card__media figure {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.brv-product-card__media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.6s ease;
+}
+
+.brv-product-card:hover .brv-product-card__media img {
+    transform: scale(1.1);
 }
 
 .brv-product-card__category {
+    position: absolute;
+    top: 1rem !important;
+    left: 1rem !important;
+    z-index: 2;
+    margin: 0 !important;
+    padding: 0.1875rem 0.625rem !important;
+    border-radius: 0.375rem !important;
     background: var(--vc-primary) !important;
     color: var(--vc-primary-foreground) !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25rem !important;
+    letter-spacing: 0.02em;
+}
+
+.brv-product-card__shade {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent) !important;
+}
+
+.brv-product-card__body {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    padding: 1.5rem !important;
+    margin: 0 !important;
+}
+
+.brv-product-card__body > * + * {
+    margin-block-start: 0 !important;
 }
 
 .brv-product-card__stars {
+    height: 1rem !important;
+    margin: 0 0 0.5rem !important;
     color: var(--vc-primary) !important;
+    font-size: 1rem !important;
+    line-height: 1rem !important;
+    letter-spacing: 0.2rem !important;
 }
 
 .brv-product-card h3 {
+    margin: 0 0 0.5rem !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.75rem !important;
     color: var(--vc-foreground) !important;
 }
 
 .brv-product-card__description {
+    flex: 1 1 auto !important;
+    margin: 0 0 1rem !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.375rem !important;
     color: var(--vc-muted-text) !important;
 }
 
 .brv-product-card__price {
+    margin: 0 0 1rem !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    line-height: 2rem !important;
     color: var(--vc-primary) !important;
+}
+
+.brv-product-card__controls {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+    margin: 0 !important;
+}
+
+.brv-product-card__controls > .wp-block-buttons {
+    display: flex !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+}
+
+.brv-product-card__controls > .wp-block-buttons:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0;
+}
+
+.brv-product-card__controls > .wp-block-buttons:last-child .wp-block-button {
+    width: 100%;
+    margin: 0 !important;
 }
 
 .brv-quantity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+    height: auto !important;
+    min-height: 2.75rem !important;
+    padding: 0 0.5rem !important;
     background: var(--vc-secondary) !important;
     color: var(--vc-primary) !important;
     border-radius: 0.5rem !important;
+    flex: 0 0 auto !important;
+}
+
+.brv-quantity .wp-block-button {
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
 }
 
 .brv-quantity .wp-block-button__link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 1.75rem !important;
+    width: 1.75rem !important;
+    height: 2.25rem !important;
+    min-height: 2.25rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0.375rem !important;
     color: var(--vc-primary) !important;
     background: transparent !important;
+    font-family: var(--vc-font-sans) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.brv-quantity__decrease .wp-block-button__link:hover,
+.brv-quantity__increase .wp-block-button__link:hover {
+    background: rgba(115, 23, 18, 0.12) !important;
+}
+
+.brv-quantity__decrease .wp-block-button__link:active,
+.brv-quantity__increase .wp-block-button__link:active {
+    transform: scale(0.9);
+}
+
+.brv-quantity__value .wp-block-button__link {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    font-size: 0.9375rem !important;
+    font-weight: 600 !important;
+    cursor: default;
+    pointer-events: none;
 }
 
 .brv-product-card__add .wp-block-button__link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 2.75rem !important;
+    height: 100% !important;
+    padding: 0.625rem 1rem !important;
     background: var(--vc-primary) !important;
     color: var(--vc-primary-foreground) !important;
     border-radius: 0.5rem !important;
     border: 0 !important;
+    font-family: var(--vc-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .brv-product-card__add .wp-block-button__link:hover {
     background: var(--vc-primary-dark) !important;
+    transform: translateY(-1px);
+}
+
+.brv-product-card__add .wp-block-button__link:active {
+    transform: scale(0.98);
 }
 
 .brv-product-order {
     background: var(--vc-card) !important;
     border: 1px solid var(--vc-border) !important;
+    border-radius: 0.75rem !important;
     color: var(--vc-foreground) !important;
+}
+
+.brv-product-order__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid rgba(83, 42, 42, 0.1);
+}
+
+.brv-product-order__item:last-child {
+    border-bottom: 0;
+}
+
+.brv-product-order__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.brv-product-order__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid rgba(115, 23, 18, 0.2);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--vc-primary);
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.brv-product-order__remove:hover {
+    background: var(--vc-primary);
+    color: var(--vc-primary-foreground);
 }
 
 .brv-product-order__cta {
     background: var(--vc-primary) !important;
     color: var(--vc-primary-foreground) !important;
+    border-radius: 0.5rem !important;
+}
+
+.brv-product-order__cta:hover:not(:disabled) {
+    background: var(--vc-primary-dark) !important;
 }
 
 /* ---------- Gallery Section (Masonry + Burgundy Overlay) ---------- */
@@ -3857,15 +4252,32 @@ body {
 
 .brv-footer__grid {
     display: grid !important;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 2.5rem;
-    margin-bottom: 3rem;
+    align-items: start;
+    margin-bottom: 3rem !important;
 }
 
 @media (min-width: 768px) {
     .brv-footer__grid {
-        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 3rem;
     }
+}
+
+.brv-footer__brand,
+.brv-footer__links,
+.brv-footer__contact {
+    grid-column: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.brv-footer__brand > *,
+.brv-footer__links > *,
+.brv-footer__contact > * {
+    margin-inline: 0 !important;
+    max-width: none !important;
 }
 
 .brv-footer__logo {
@@ -3875,11 +4287,20 @@ body {
     overflow: hidden;
     background: var(--vc-secondary);
     margin: 0 0 1rem !important;
+    padding: 0 !important;
+}
+
+.brv-footer__logo a {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .brv-footer__logo img {
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border-radius: 9999px !important;
     object-fit: cover;
     display: block;
 }
@@ -3888,6 +4309,7 @@ body {
     font-family: var(--vc-font-serif) !important;
     font-size: 1.5rem !important;
     font-weight: 500 !important;
+    line-height: 1.2 !important;
     color: var(--vc-primary-foreground) !important;
     margin: 0 0 0.5rem !important;
 }
@@ -3896,7 +4318,26 @@ body {
 .brv-footer__contact p {
     color: var(--vc-accent) !important;
     margin: 0 0 0.5rem !important;
+    line-height: 1.6;
     overflow-wrap: anywhere;
+}
+
+.brv-footer__links,
+.brv-footer__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.brv-footer__links .wp-block-navigation,
+.brv-footer__links .wp-block-navigation__container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .brv-footer__links h3,
@@ -3905,13 +4346,14 @@ body {
     font-size: 1rem !important;
     font-weight: 600 !important;
     color: var(--vc-primary-foreground) !important;
-    margin: 0 0 1rem !important;
+    margin: 0 0 0.75rem !important;
 }
 
 .brv-footer__links a,
 .brv-footer__contact a {
     color: var(--vc-accent) !important;
     text-decoration: none;
+    line-height: 1.6;
     transition: color 0.2s ease;
 }
 
@@ -3922,8 +4364,9 @@ body {
 
 .brv-footer__social {
     display: flex;
-    gap: 1rem;
-    margin-top: 1.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem !important;
 }
 
 .brv-footer__social a {
@@ -3958,4 +4401,5 @@ body {
 .brv-footer__copyright p {
     color: var(--vc-accent) !important;
     margin: 0 !important;
+    font-size: 0.9rem;
 }

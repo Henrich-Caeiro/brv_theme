@@ -11,7 +11,7 @@ register_block_pattern(
 	<!-- wp:group {"className":"brv-container brv-section__inner"} -->
 	<div class="wp-block-group brv-container brv-section__inner">
 		<!-- wp:group {"className":"brv-section__header"} -->
-		<div class="wp-block-group brv-section__header"><!-- wp:paragraph {"className":"brv-section__badge"} --><p class="brv-section__badge">PERFUMARIA MASCULINA - ROGER VILELA</p><!-- /wp:paragraph --><!-- wp:heading {"level":2,"className":"brv-section__title"} --><h2 class="wp-block-heading brv-section__title">Produtos Premium Selecionados</h2><!-- /wp:heading --><!-- wp:paragraph {"className":"brv-section__description"} --><p class="brv-section__description">Os melhores produtos para elevar seus cuidados em casa, com qualidade profissional e o mesmo padrão que a Roger Vilela entrega no atendimento.</p><!-- /wp:paragraph --></div>
+		<div class="wp-block-group brv-section__header"><!-- wp:paragraph {"className":"brv-section__badge"} --><p class="brv-section__badge">Nossa Loja</p><!-- /wp:paragraph --><!-- wp:heading {"level":2,"className":"brv-section__title"} --><h2 class="wp-block-heading brv-section__title">Produtos Premium Selecionados</h2><!-- /wp:heading --><!-- wp:paragraph {"className":"brv-section__description"} --><p class="brv-section__description">Os melhores produtos para elevar seus cuidados em casa, com qualidade profissional e o mesmo padrão que a Roger Vilela entrega no atendimento.</p><!-- /wp:paragraph --></div>
 		<!-- /wp:group -->
 		<!-- wp:group {"className":"brv-products__grid"} -->
 		<div class="wp-block-group brv-products__grid">

@@ -3,7 +3,7 @@
  * Vilela Concept (Barbearia Roger Vilela) block theme setup.
  */
 if ( ! defined( 'BRV_THEME_VERSION' ) ) {
-    define( 'BRV_THEME_VERSION', '2.0.0' );
+    define( 'BRV_THEME_VERSION', '2.4.0' );
 }
 
 function villela_barbearia_setup() {
@@ -21,6 +21,18 @@ function villela_barbearia_setup() {
     add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'villela_barbearia_setup' );
+
+function villela_barbearia_font_preconnect( $urls, $relation_type ) {
+    if ( 'preconnect' === $relation_type ) {
+        $urls[] = 'https://fonts.googleapis.com';
+        $urls[] = array(
+            'href'        => 'https://fonts.gstatic.com',
+            'crossorigin' => 'anonymous',
+        );
+    }
+    return $urls;
+}
+add_filter( 'wp_resource_hints', 'villela_barbearia_font_preconnect', 10, 2 );
 
 function villela_barbearia_enqueue_assets() {
     wp_enqueue_style(
@@ -95,5 +107,19 @@ function villela_barbearia_virtual_title( $title ) {
     return $title;
 }
 add_filter( 'pre_get_document_title', 'villela_barbearia_virtual_title' );
+function villela_barbearia_favicon() {
+    if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+        return;
+    }
+    $v = BRV_THEME_VERSION;
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( get_theme_file_uri( 'assets/favicon-32x32.png' ) ) . '?v=' . esc_attr( $v ) . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( get_theme_file_uri( 'assets/favicon-192x192.png' ) ) . '?v=' . esc_attr( $v ) . '">' . "\n";
+    echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) ) . '?v=' . esc_attr( $v ) . '">' . "\n";
+    echo '<link rel="shortcut icon" href="' . esc_url( get_theme_file_uri( 'assets/favicon-32x32.png' ) ) . '?v=' . esc_attr( $v ) . '">' . "\n";
+}
+add_action( 'wp_head', 'villela_barbearia_favicon', 1 );
+add_action( 'admin_head', 'villela_barbearia_favicon', 1 );
+add_action( 'login_head', 'villela_barbearia_favicon', 1 );
+
 function villela_barbearia_activate() { villela_barbearia_virtual_routes(); flush_rewrite_rules(); }
 register_activation_hook( __FILE__, 'villela_barbearia_activate' );
